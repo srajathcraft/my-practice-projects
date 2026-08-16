@@ -10,5 +10,6 @@ data class LocationResponse(
     val latitude: Double,
     val longitude: Double,
     val aqi: Int,
-    val name: String
+    val name: String,
+    val nickname: String? = null
 )

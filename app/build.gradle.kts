@@ -91,6 +91,7 @@ dependencies {
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.material.icons.extended)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)

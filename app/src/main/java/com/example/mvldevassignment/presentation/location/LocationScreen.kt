@@ -41,6 +41,7 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.rememberCameraPositionState
 import androidx.compose.foundation.layout.statusBarsPadding
+import com.example.mvldevassignment.domain.model.Location
 import com.example.mvldevassignment.navigation.LocationSlot
 import com.google.maps.android.compose.CameraMoveStartedReason
 
@@ -48,7 +49,7 @@ import com.google.maps.android.compose.CameraMoveStartedReason
 fun LocationScreen(
     viewModel: LocationViewModel = hiltViewModel(),
     onLocationClick: (LocationSlot) -> Unit,
-    onBookClick: () -> Unit
+    onBookClick: (Location, Location) -> Unit
 ) {
     val context = LocalContext.current
 
@@ -103,7 +104,6 @@ fun LocationScreen(
     ) {
         val marker = uiState.currentMarker ?: return@LaunchedEffect
 
-        if (!initialCameraSet) {
             cameraPositionState.animate(
                 CameraUpdateFactory.newLatLngZoom(
                     LatLng(
@@ -115,7 +115,6 @@ fun LocationScreen(
             )
 
             initialCameraSet = true
-        }
     }
 
     // Detects when the map camera stops moving.
@@ -123,9 +122,7 @@ fun LocationScreen(
         cameraPositionState.isMoving
     ) {
         if (!cameraPositionState.isMoving &&
-            initialCameraSet &&
-            cameraPositionState.cameraMoveStartedReason ==
-            CameraMoveStartedReason.GESTURE
+            initialCameraSet
         ) {
             val target = cameraPositionState.position.target
 
@@ -267,8 +264,10 @@ fun LocationScreen(
 
                 Button(
                     onClick = {
-                        if (uiState.locationA != null && uiState.locationB != null) {
-                            onBookClick()
+                        val a = uiState.locationA
+                        val b = uiState.locationB
+                        if (a!= null && b != null) {
+                            onBookClick(a,b)
                         } else {
                             viewModel.onSetLocationClicked()
                         }

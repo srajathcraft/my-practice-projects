@@ -1,11 +1,16 @@
 package com.example.mvldevassignment.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.mvldevassignment.presentation.booking.BookingSummaryScreen
+import com.example.mvldevassignment.presentation.booking.BookingViewModel
 import com.example.mvldevassignment.presentation.location.LocationDetailsScreen
 import com.example.mvldevassignment.presentation.location.LocationScreen
 import com.example.mvldevassignment.presentation.location.LocationViewModel
@@ -16,6 +21,14 @@ fun AppNavigation() {
     val navController = rememberNavController()
 
     val locationViewModel: LocationViewModel = hiltViewModel()
+    val bookingViewModel: BookingViewModel = hiltViewModel()
+    val bookingUiState by bookingViewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(bookingUiState.book) {
+        if (bookingUiState.book != null) {
+            navController.navigate(AppRoute.BookingSummary)
+        }
+    }
 
     NavHost(
         navController = navController,
@@ -31,10 +44,8 @@ fun AppNavigation() {
                         AppRoute.LocationDetails(slot)
                     )
                 },
-                onBookClick = {
-                    navController.navigate(
-                        AppRoute.BookingSummary
-                    )
+                onBookClick = { a, b ->
+                    bookingViewModel.createBooking(a, b)
                 }
             )
         }
@@ -54,7 +65,16 @@ fun AppNavigation() {
 
         composable<AppRoute.BookingSummary> {
 
-            // Screen 3 will be implemented later.
+            BookingSummaryScreen(
+                viewModel = bookingViewModel,
+                onBack = {
+                    bookingViewModel.clearBooking()
+                    navController.popBackStack()
+                },
+                onContinue = {
+                    navController.navigate(AppRoute.History)
+                }
+            )
         }
 
         composable<AppRoute.History> {

@@ -10,15 +10,17 @@ class MockBookingDataSource @Inject constructor() {
                 latitude = request.a.latitude,
                 longitude = request.a.longitude,
                 aqi = request.a.aqi,
-                name = request.a.name
+                name = request.a.name,
+                nickname = request.a.nickname
             ),
             b = LocationResponse(
                 latitude = request.b.latitude,
                 longitude = request.b.longitude,
                 aqi = request.b.aqi,
-                name = request.b.name
+                name = request.b.name,
+                nickname = request.b.nickname
             ),
-            price = 10000.0
+            price = 1000.0
         )
     }
 }

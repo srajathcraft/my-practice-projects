@@ -36,13 +36,15 @@ class BookingRepositoryImpl @Inject constructor(
             latitude = a.latitude,
             longitude = a.longitude,
             aqi = a.aqi,
-            name = a.name
+            name = a.name,
+            nickname = a.nickname
         ),
         b = Location(
             latitude = b.latitude,
             longitude = b.longitude,
             aqi = b.aqi,
-            name = b.name
+            name = b.name,
+            nickname = b.nickname
         ),
         price = price
     )
