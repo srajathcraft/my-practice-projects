@@ -9,8 +9,8 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import javax.inject.Inject
 import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resumeWithException
 
 class DeviceLocationProviderImpl @Inject constructor(
     private val fusedLocationClient: FusedLocationProviderClient
@@ -32,6 +32,7 @@ class DeviceLocationProviderImpl @Inject constructor(
                     cancellationTokenSource.token
                 )
                 .addOnSuccessListener { location ->
+
                     if (location != null) {
                         continuation.resume(
                             CurrentMarker(
@@ -40,11 +41,29 @@ class DeviceLocationProviderImpl @Inject constructor(
                             )
                         )
                     } else {
-                        continuation.resumeWithException(
-                            IllegalStateException(
-                                "Current location is unavailable"
-                            )
-                        )
+
+                        // Fallback to the most recent known location.
+                        fusedLocationClient.lastLocation
+                            .addOnSuccessListener { lastLocation ->
+
+                                if (lastLocation != null) {
+                                    continuation.resume(
+                                        CurrentMarker(
+                                            latitude = lastLocation.latitude,
+                                            longitude = lastLocation.longitude
+                                        )
+                                    )
+                                } else {
+                                    continuation.resumeWithException(
+                                        IllegalStateException(
+                                            "Current location is unavailable"
+                                        )
+                                    )
+                                }
+                            }
+                            .addOnFailureListener { exception ->
+                                continuation.resumeWithException(exception)
+                            }
                     }
                 }
                 .addOnFailureListener { exception ->

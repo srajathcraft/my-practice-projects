@@ -2,6 +2,7 @@ package com.example.mvldevassignment.presentation.location
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
@@ -41,6 +42,7 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.rememberCameraPositionState
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.text.font.FontWeight
 import com.example.mvldevassignment.domain.model.Location
 import com.example.mvldevassignment.navigation.LocationSlot
 import com.google.maps.android.compose.CameraMoveStartedReason
@@ -54,6 +56,16 @@ fun LocationScreen(
     val context = LocalContext.current
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let { message ->
+            Toast.makeText(
+                context,
+                "Current location is unavailable",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
 
     val cameraPositionState = rememberCameraPositionState()
 
@@ -104,6 +116,7 @@ fun LocationScreen(
     ) {
         val marker = uiState.currentMarker ?: return@LaunchedEffect
 
+        if (!initialCameraSet) {
             cameraPositionState.animate(
                 CameraUpdateFactory.newLatLngZoom(
                     LatLng(
@@ -115,6 +128,7 @@ fun LocationScreen(
             )
 
             initialCameraSet = true
+        }
     }
 
     // Detects when the map camera stops moving.
@@ -168,7 +182,8 @@ fun LocationScreen(
                     )
 
                     Text(
-                        text = uiState.currentMarker?.aqi?.toString() ?: "0"
+                        text = uiState.currentMarker?.aqi?.toString() ?: "0",
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
@@ -199,15 +214,31 @@ fun LocationScreen(
                 ) {
                     val center = Offset(
                         x = size.width / 2f,
-                        y = size.height / 2f
+                        y = size.height / 2f - 4.dp.toPx()
                     )
 
+                    // Pointer / stem
+                    drawLine(
+                        color = Color.Black,
+                        start = Offset(
+                            x = center.x,
+                            y = center.y + 7.dp.toPx()
+                        ),
+                        end = Offset(
+                            x = center.x,
+                            y = center.y + 15.dp.toPx()
+                        ),
+                        strokeWidth = 3.dp.toPx()
+                    )
+
+                    // Outer black circle
                     drawCircle(
                         color = Color.Black,
                         radius = 8.dp.toPx(),
                         center = center
                     )
 
+                    // Inner white circle
                     drawCircle(
                         color = Color.White,
                         radius = 3.dp.toPx(),
@@ -274,7 +305,7 @@ fun LocationScreen(
                     },
                     modifier = Modifier
                         .size(
-                            width = 72.dp,
+                            width = 80.dp,
                             height = 104.dp
                         ),
                     shape = RoundedCornerShape(4.dp),
@@ -288,7 +319,8 @@ fun LocationScreen(
                             uiState.locationA == null -> "Set\nA"
                             uiState.locationB == null -> "Set\nB"
                             else -> "Book"
-                        }
+                        },
+                        maxLines = 1
                     )
                 }
             }
@@ -324,7 +356,8 @@ private fun LocationLabel(
         contentAlignment = Alignment.CenterStart
     ) {
         Text(
-            text = locationName ?: label
+            text = locationName ?: label,
+            fontWeight = FontWeight.Bold
         )
     }
 }

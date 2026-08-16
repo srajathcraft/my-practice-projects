@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.mvldevassignment.presentation.booking.BookingSummaryScreen
 import com.example.mvldevassignment.presentation.booking.BookingViewModel
+import com.example.mvldevassignment.presentation.history.HistoryScreen
 import com.example.mvldevassignment.presentation.location.LocationDetailsScreen
 import com.example.mvldevassignment.presentation.location.LocationScreen
 import com.example.mvldevassignment.presentation.location.LocationViewModel
@@ -78,8 +79,11 @@ fun AppNavigation() {
         }
 
         composable<AppRoute.History> {
-
-            // Screen 4 will be implemented later.
+            HistoryScreen(
+                onBack = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }
