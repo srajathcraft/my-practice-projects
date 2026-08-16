@@ -28,7 +28,8 @@ class BookingRepositoryImpl @Inject constructor(
         latitude = latitude,
         longitude = longitude,
         aqi = aqi,
-        name = name
+        name = name,
+        nickname = nickname
     )
 
     private fun BookResponse.toDomain() = Book(

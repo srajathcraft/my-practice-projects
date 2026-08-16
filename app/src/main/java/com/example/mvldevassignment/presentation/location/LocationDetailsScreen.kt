@@ -1,29 +1,36 @@
 package com.example.mvldevassignment.presentation.location
 
-import androidx.compose.material3.TextField
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.mvldevassignment.navigation.LocationSlot
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.ui.graphics.Color
 
 @Composable
 fun LocationDetailsScreen(
@@ -45,46 +52,72 @@ fun LocationDetailsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .imePadding()
             .safeDrawingPadding()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .imePadding()
+            .padding(
+                horizontal = 24.dp,
+                vertical = 20.dp
+            )
     ) {
 
-        // A/B + location name
-        Row(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = slot.name,
-                modifier = Modifier.padding(end = 16.dp)
-            )
-
-            Text(
-                text = location?.name.orEmpty()
-            )
-        }
-
-        // AQI
+        // A/B + location details
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp)
+                .padding(top = 8.dp, end = 20.dp),
+            verticalAlignment = Alignment.Top
         ) {
             Text(
-                text = "aqi",
-                modifier = Modifier.weight(1f)
+                text = slot.name,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(end = 12.dp)
             )
 
-            Text(
-                text = location?.aqi?.toString() ?: "0"
-            )
+            // Location name + AQI stay aligned together
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = location?.name.orEmpty(),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Clip
+                )
+
+                // AQI
+                Row(
+                    modifier = Modifier.padding(top = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "aqi",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF777777)
+                    )
+
+                    Spacer(
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    Text(
+                        text = location?.aqi?.toString() ?: "0",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF1D1B20)
+                    )
+                }
+            }
         }
 
-        // Push nickname and Save to bottom
+        // Push nickname and Save toward the bottom.
         Spacer(
             modifier = Modifier.weight(1f)
         )
 
+        // Nickname
         OutlinedTextField(
             value = nickname,
             onValueChange = {
@@ -93,12 +126,38 @@ fun LocationDetailsScreen(
                 }
             },
             placeholder = {
-                Text("nickname")
+                Text(
+                    text = "nickname",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF6B6B6B)
+                )
             },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(8.dp),
+            textStyle = LocalTextStyle.current.copy(
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF777777)
+            ),
+            colors = OutlinedTextFieldDefaults.colors(
+                unfocusedBorderColor = Color(0xFF9A9A9A),
+                focusedBorderColor = Color(0xFF777777),
+                unfocusedTextColor = Color(0xFF777777),
+                focusedTextColor = Color(0xFF777777),
+                unfocusedLabelColor = Color(0xFF6B6B6B),
+                focusedLabelColor = Color(0xFF6B6B6B)
+            )
         )
 
+        Spacer(
+            modifier = Modifier.height(16.dp)
+        )
+
+        // Save
         Button(
             onClick = {
                 viewModel.updateNickname(
@@ -109,13 +168,18 @@ fun LocationDetailsScreen(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp),
+                .height(52.dp),
+            shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFFFFC107),
                 contentColor = Color.Black
             )
         ) {
-            Text("Save")
+            Text(
+                text = "Save",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }

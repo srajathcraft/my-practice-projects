@@ -319,8 +319,7 @@ fun LocationScreen(
                             uiState.locationA == null -> "Set\nA"
                             uiState.locationB == null -> "Set\nB"
                             else -> "Book"
-                        },
-                        maxLines = 1
+                        }
                     )
                 }
             }
