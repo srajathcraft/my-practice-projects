@@ -7,6 +7,10 @@
     <string name="continue_button">Continue</string>
     <string name="total_count">Total Count</string>
     <string name="total_price">Total Price</string>
+    <string name="save">Save</string>
     <string name="something_went_wrong">Something went wrong</string>
+    <string name="book">Book</string>
+    <string name="location_b">Set\nB</string>
+    <string name="location_a">Set\nA</string>
 
 </resources>

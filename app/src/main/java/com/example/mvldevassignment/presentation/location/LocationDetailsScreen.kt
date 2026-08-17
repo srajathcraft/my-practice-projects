@@ -24,11 +24,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.mvldevassignment.R
 import com.example.mvldevassignment.navigation.LocationSlot
 
 @Composable
@@ -91,7 +93,7 @@ fun LocationDetailsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "aqi",
+                        text = stringResource(R.string.aqi),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF777777)
@@ -126,7 +128,7 @@ fun LocationDetailsScreen(
             },
             placeholder = {
                 Text(
-                    text = "nickname",
+                    text = stringResource(R.string.nickname),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF777777)
@@ -178,7 +180,7 @@ fun LocationDetailsScreen(
             )
         ) {
             Text(
-                text = "Save",
+                text = stringResource(R.string.save),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )

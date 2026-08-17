@@ -42,10 +42,13 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.rememberCameraPositionState
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.mvldevassignment.R
 import com.example.mvldevassignment.domain.model.Location
 import com.example.mvldevassignment.navigation.LocationSlot
+import com.example.mvldevassignment.presentation.booking.LocationLetter
 
 @Composable
 fun LocationScreen(
@@ -178,7 +181,7 @@ fun LocationScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "aqi"
+                        text = stringResource(R.string.aqi)
                     )
 
                     Text(
@@ -270,7 +273,7 @@ fun LocationScreen(
                 ) {
 
                     LocationLabel(
-                        label = "A",
+                        label = LocationLetter.A,
                         locationName = uiState.locationA?.nickname
                             ?.takeIf { it.isNotBlank() }
                             ?: uiState.locationA?.name,
@@ -281,7 +284,7 @@ fun LocationScreen(
                     )
 
                     LocationLabel(
-                        label = "B",
+                        label = LocationLetter.B,
                         locationName = uiState.locationB?.nickname
                             ?.takeIf { it.isNotBlank() }
                             ?: uiState.locationB?.name,
@@ -316,9 +319,9 @@ fun LocationScreen(
                 ) {
                     Text(
                         text = when {
-                            uiState.locationA == null -> "Set\nA"
-                            uiState.locationB == null -> "Set\nB"
-                            else -> "Book"
+                            uiState.locationA == null -> stringResource(R.string.location_a)
+                            uiState.locationB == null -> stringResource(R.string.location_b)
+                            else -> stringResource(R.string.book)
                         }
                     )
                 }
