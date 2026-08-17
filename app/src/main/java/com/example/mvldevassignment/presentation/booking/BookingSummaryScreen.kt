@@ -147,10 +147,14 @@ private fun LocationDetailsSection(
                 )
             )
 
-            DetailRow(
-                label = stringResource(R.string.nickname),
-                value = nickname.orEmpty()
-            )
+            nickname
+                ?.takeIf(String::isNotBlank)
+                ?.let {
+                    DetailRow(
+                        label = stringResource(R.string.nickname),
+                        value = it
+                    )
+                }
         }
     }
 }
