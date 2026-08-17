@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">MVLDevAssignment</string>
+
+    <string name="aqi">aqi</string>
+    <string name="nickname">nickname</string>
+    <string name="price">price</string>
+    <string name="continue_button">Continue</string>
+    <string name="total_count">Total Count</string>
+    <string name="total_price">Total Price</string>
+    <string name="something_went_wrong">Something went wrong</string>
+
 </resources>

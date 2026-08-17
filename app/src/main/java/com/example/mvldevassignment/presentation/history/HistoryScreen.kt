@@ -3,6 +3,7 @@ package com.example.mvldevassignment.presentation.history
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,12 +20,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.mvldevassignment.R
+import com.example.mvldevassignment.domain.model.Book
+import com.example.mvldevassignment.presentation.booking.BookingColors
+import com.example.mvldevassignment.presentation.booking.LocationLetter
 import java.util.Locale
 
 @Composable
@@ -41,161 +44,194 @@ fun HistoryScreen(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
-            .padding(horizontal = 12.dp)
+            .padding(
+                horizontal = HistoryDimensions.ScreenHorizontalPadding
+            )
     ) {
 
         Spacer(
-            modifier = Modifier.height(6.dp)
+            modifier = Modifier.height(
+                HistoryDimensions.TopSpacing
+            )
         )
 
-        // ---------------------------------------------------------
-        // SUMMARY SECTION
-        // ---------------------------------------------------------
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(95.dp)
-                .padding(
-                    horizontal = 18.dp,
-                    vertical = 18.dp
-                ),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            // -----------------------------------------------------
-            // TOTAL COUNT
-            // -----------------------------------------------------
-
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-
-                Text(
-                    text = "Total Count",
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF555555)
-                )
-
-                Spacer(
-                    modifier = Modifier.height(6.dp)
-                )
-
-                Text(
-                    text = totalCount.toString(),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF111111)
-                )
-            }
-
-            // -----------------------------------------------------
-            // TOTAL PRICE
-            // -----------------------------------------------------
-
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-
-                Text(
-                    text = "Total Price",
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF555555)
-                )
-
-                Spacer(
-                    modifier = Modifier.height(6.dp)
-                )
-
-                Text(
-                    text = formatPrice(totalPrice),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF111111)
-                )
-            }
-        }
-
-        // ---------------------------------------------------------
-        // SUMMARY / HISTORY SEPARATOR
-        // ---------------------------------------------------------
+        SummarySection(
+            totalCount = totalCount,
+            totalPrice = totalPrice
+        )
 
         HorizontalDivider(
-            thickness = 3.dp,
-            color = Color(0xFFE0E0E0)
+            thickness = HistoryDimensions.SummaryDividerThickness,
+            color = BookingColors.Divider
         )
 
         Spacer(
-            modifier = Modifier.height(8.dp)
+            modifier = Modifier.height(
+                HistoryDimensions.SummaryToListSpacing
+            )
         )
 
-        // ---------------------------------------------------------
-        // HISTORY LIST
-        // ---------------------------------------------------------
+        HistoryContent(
+            uiState = uiState
+        )
+    }
+}
 
-        when {
+@Composable
+private fun SummarySection(
+    totalCount: Int,
+    totalPrice: Double
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(HistoryDimensions.SummaryHeight)
+            .padding(
+                horizontal = HistoryDimensions.SummaryHorizontalPadding,
+                vertical = HistoryDimensions.SummaryVerticalPadding
+            ),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
 
-            uiState.isLoading -> {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(top = 32.dp)
-                )
-            }
+        SummaryItem(
+            label = stringResource(R.string.total_count),
+            value = totalCount.toString()
+        )
 
-            uiState.error != null -> {
-                Text(
-                    text = uiState.error ?: "Something went wrong",
-                    modifier = Modifier.padding(top = 16.dp),
-                    fontSize = 17.sp,
-                    color = Color(0xFF333333)
-                )
-            }
+        SummaryItem(
+            label = stringResource(R.string.total_price),
+            value = formatPrice(totalPrice)
+        )
+    }
+}
 
-            else -> {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize()
-                ) {
+@Composable
+private fun RowScope.SummaryItem(
+    label: String,
+    value: String
+) {
+    Column(
+        modifier = Modifier.weight(1f),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = label,
+            fontSize = HistoryTypography.SummaryLabelSize,
+            fontWeight = FontWeight.SemiBold,
+            color = BookingColors.SecondaryText
+        )
 
-                    items(
-                        items = uiState.books
-                    ) { book ->
+        Spacer(
+            modifier = Modifier.height(
+                HistoryDimensions.SummaryLabelValueSpacing
+            )
+        )
 
-                        // -------------------------------------------------
-                        // ONE COMPLETE TRIP
-                        // -------------------------------------------------
+        Text(
+            text = value,
+            fontSize = HistoryTypography.SummaryValueSize,
+            fontWeight = FontWeight.Bold,
+            color = BookingColors.PrimaryText
+        )
+    }
+}
 
-                        Column(
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-
-                            // Location A
-                            HistoryLocationRow(
-                                label = "A",
-                                name = book.a.name
-                            )
-
-                            // Location B
-                            HistoryLocationRow(
-                                label = "B",
-                                name = book.b.name
-                            )
-
-                            // Divider between trips
-                            HorizontalDivider(
-                                thickness = 1.dp,
-                                color = Color(0xFFDADADA)
-                            )
-                        }
-                    }
-                }
-            }
+@Composable
+private fun HistoryContent(
+    uiState: HistoryUiState
+) {
+    when {
+        uiState.isLoading -> {
+            LoadingContent()
         }
+
+        uiState.error != null -> {
+            ErrorContent(
+                message = uiState.error
+            )
+        }
+
+        else -> {
+            HistoryList(
+                books = uiState.books
+            )
+        }
+    }
+}
+
+@Composable
+private fun LoadingContent() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(
+                top = HistoryDimensions.LoadingTopPadding
+            ),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun ErrorContent(
+    message: String?
+) {
+    Text(
+        text = message ?: stringResource(
+            R.string.something_went_wrong
+        ),
+        modifier = Modifier.padding(
+            top = HistoryDimensions.ErrorTopPadding
+        ),
+        fontSize = HistoryTypography.ErrorTextSize,
+        color = BookingColors.PrimaryText
+    )
+}
+
+@Composable
+private fun HistoryList(
+    books: List<Book>
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        items(
+            items = books
+        ) { book ->
+
+            HistoryTrip(
+                locationA = book.a.name,
+                locationB = book.b.name
+            )
+        }
+    }
+}
+
+@Composable
+private fun HistoryTrip(
+    locationA: String,
+    locationB: String
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+
+        HistoryLocationRow(
+            label = LocationLetter.A,
+            name = locationA
+        )
+
+        HistoryLocationRow(
+            label = LocationLetter.B,
+            name = locationB
+        )
+
+        HorizontalDivider(
+            thickness = HistoryDimensions.ListDividerThickness,
+            color = BookingColors.Divider
+        )
     }
 }
 
@@ -207,24 +243,30 @@ private fun HistoryLocationRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(44.dp)
-            .padding(horizontal = 20.dp),
+            .height(
+                HistoryDimensions.LocationRowHeight
+            )
+            .padding(
+                horizontal = HistoryDimensions.LocationHorizontalPadding
+            ),
         verticalAlignment = Alignment.CenterVertically
     ) {
 
         Text(
             text = label,
-            modifier = Modifier.width(28.dp),
-            fontSize = 16.sp,
+            modifier = Modifier.width(
+                HistoryDimensions.LocationLabelWidth
+            ),
+            fontSize = HistoryTypography.LocationLabelSize,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF222222)
+            color = BookingColors.PrimaryText
         )
 
         Text(
             text = name,
-            fontSize = 16.sp,
+            fontSize = HistoryTypography.LocationNameSize,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF222222)
+            color = BookingColors.PrimaryText
         )
     }
 }

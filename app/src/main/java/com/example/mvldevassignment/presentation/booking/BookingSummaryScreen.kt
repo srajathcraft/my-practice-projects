@@ -22,11 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.mvldevassignment.R
 
 @Composable
 fun BookingSummaryScreen(
@@ -34,104 +33,67 @@ fun BookingSummaryScreen(
     onContinue: () -> Unit,
     onBack: () -> Unit
 ) {
-    BackHandler {
-        onBack()
-    }
+    BackHandler(onBack = onBack)
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
     val book = uiState.book ?: return
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(BookingColors.Background)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .padding(top = 16.dp)
+            .padding(top = BookingDimensions.ScreenTopPadding)
     ) {
 
-        // Location A
-        LocationSection(
-            letter = "A",
+        LocationDetailsSection(
+            letter = LocationLetter.A,
             name = book.a.name,
             aqi = book.a.aqi,
             nickname = book.a.nickname
         )
 
         HorizontalDivider(
-            color = Color(0xFFE8E8E8),
-            thickness = 1.dp
+            color = BookingColors.Divider,
+            thickness = BookingDimensions.DividerThickness
         )
 
-        // Location B
-        LocationSection(
-            letter = "B",
+        LocationDetailsSection(
+            letter = LocationLetter.B,
             name = book.b.name,
             aqi = book.b.aqi,
             nickname = book.b.nickname
         )
 
-        // Keep price and button at the bottom
         Spacer(
             modifier = Modifier.weight(1f)
         )
 
-        // Price
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "price",
-                color = Color(0xFF707070),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-
-            Text(
-                text = book.price.toInt().toString(),
-                color = Color.Black,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        Spacer(
-            modifier = Modifier.height(20.dp)
+        PriceSection(
+            price = book.price
         )
 
-        // Continue button
-        Button(
-            onClick = onContinue,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .height(48.dp),
-            shape = RoundedCornerShape(6.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFFFC107),
-                contentColor = Color.Black
+        Spacer(
+            modifier = Modifier.height(
+                BookingDimensions.PriceToButtonSpacing
             )
-        ) {
-            Text(
-                text = "Continue",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
+        )
+
+        ContinueButton(
+            onClick = onContinue
+        )
 
         Spacer(
-            modifier = Modifier.height(12.dp)
+            modifier = Modifier.height(
+                BookingDimensions.BottomSpacing
+            )
         )
     }
 }
 
 @Composable
-private fun LocationSection(
+private fun LocationDetailsSection(
     letter: String,
     name: String,
     aqi: Int,
@@ -141,84 +103,139 @@ private fun LocationSection(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = 16.dp,
-                vertical = 14.dp
+                horizontal = BookingDimensions.HorizontalPadding,
+                vertical = BookingDimensions.LocationVerticalPadding
             ),
         verticalAlignment = Alignment.Top
     ) {
 
-        // A / B
         Text(
             text = letter,
-            modifier = Modifier.width(32.dp),
-            fontSize = 16.sp,
+            modifier = Modifier.width(
+                BookingDimensions.LocationLetterWidth
+            ),
+            fontSize = BookingTypography.LocationLetterSize,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = BookingColors.PrimaryText
         )
 
         Column(
             modifier = Modifier.weight(1f)
         ) {
 
-            // Location name
             Text(
                 text = name,
-                fontSize = 16.sp,
+                fontSize = BookingTypography.LocationNameSize,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = BookingColors.PrimaryText
             )
 
             Spacer(
-                modifier = Modifier.height(12.dp)
+                modifier = Modifier.height(
+                    BookingDimensions.NameToDetailSpacing
+                )
             )
 
-            // AQI
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "aqi",
-                    modifier = Modifier.width(106.dp),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF777777)
-                )
-
-                Text(
-                    text = aqi.toString(),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.Black
-                )
-            }
+            DetailRow(
+                label = stringResource(R.string.aqi),
+                value = aqi.toString()
+            )
 
             Spacer(
-                modifier = Modifier.height(10.dp)
+                modifier = Modifier.height(
+                    BookingDimensions.DetailRowSpacing
+                )
             )
 
-            // Nickname
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "nickname",
-                    modifier = Modifier.width(106.dp),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF777777)
-                )
-
-                Text(
-                    text = nickname.orEmpty(),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.Black
-                )
-            }
+            DetailRow(
+                label = stringResource(R.string.nickname),
+                value = nickname.orEmpty()
+            )
         }
     }
 }
 
+@Composable
+private fun DetailRow(
+    label: String,
+    value: String
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.width(
+                BookingDimensions.DetailLabelWidth
+            ),
+            fontSize = BookingTypography.DetailTextSize,
+            fontWeight = FontWeight.SemiBold,
+            color = BookingColors.SecondaryText
+        )
 
+        Text(
+            text = value,
+            fontSize = BookingTypography.DetailTextSize,
+            fontWeight = FontWeight.SemiBold,
+            color = BookingColors.PrimaryText
+        )
+    }
+}
+
+@Composable
+private fun PriceSection(
+    price: Double
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(
+                horizontal = BookingDimensions.HorizontalPadding
+            ),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(R.string.price),
+            color = BookingColors.SecondaryText,
+            fontSize = BookingTypography.PriceTextSize,
+            fontWeight = FontWeight.SemiBold
+        )
+
+        Text(
+            text = price.toInt().toString(),
+            color = BookingColors.PrimaryText,
+            fontSize = BookingTypography.PriceTextSize,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Composable
+private fun ContinueButton(
+    onClick: () -> Unit
+) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(
+                horizontal = BookingDimensions.HorizontalPadding
+            )
+            .height(BookingDimensions.ButtonHeight),
+        shape = RoundedCornerShape(
+            BookingDimensions.ButtonCornerRadius
+        ),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = BookingColors.ButtonBackground,
+            contentColor = BookingColors.PrimaryText
+        )
+    ) {
+        Text(
+            text = stringResource(R.string.continue_button),
+            fontSize = BookingTypography.ButtonTextSize,
+            fontWeight = FontWeight.SemiBold
+        )
+    }
+}
