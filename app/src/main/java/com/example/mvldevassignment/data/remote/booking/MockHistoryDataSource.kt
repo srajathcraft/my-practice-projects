@@ -36,7 +36,7 @@ class MockHistoryDataSource @Inject constructor() {
                     aqi = 40 + index,
                     name = locationNames[index % locationNames.size]
                 ),
-                price = 10000.0 * index
+                price = (50..750).random().toDouble()
             )
         }
     }
