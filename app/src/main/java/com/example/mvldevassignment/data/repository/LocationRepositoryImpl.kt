@@ -11,7 +11,7 @@ import javax.inject.Inject
 class LocationRepositoryImpl @Inject constructor(
     private val aqiApi: AqiApi,
     private val geocodingApi: GeocodingApiService,
-   @AqiToken private val aqiToken: String,
+    @AqiToken private val aqiToken: String,
     @GeocodingApiKey private val geocodingApiKey: String
 ) : LocationRepository {
 

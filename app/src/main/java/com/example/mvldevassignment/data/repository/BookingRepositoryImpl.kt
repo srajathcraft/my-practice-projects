@@ -11,7 +11,7 @@ import javax.inject.Inject
 
 class BookingRepositoryImpl @Inject constructor(
     private val dataSource: MockBookingDataSource
-): BookingRepository {
+) : BookingRepository {
     override suspend fun createBook(
         a: Location,
         b: Location

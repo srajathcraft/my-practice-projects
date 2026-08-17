@@ -61,7 +61,7 @@ fun LocationScreen(
         uiState.error?.let { message ->
             Toast.makeText(
                 context,
-                "Current location is unavailable",
+                message,
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -297,8 +297,8 @@ fun LocationScreen(
                     onClick = {
                         val a = uiState.locationA
                         val b = uiState.locationB
-                        if (a!= null && b != null) {
-                            onBookClick(a,b)
+                        if (a != null && b != null) {
+                            onBookClick(a, b)
                         } else {
                             viewModel.onSetLocationClicked()
                         }

@@ -5,6 +5,7 @@ import javax.inject.Qualifier
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class AqiToken
+
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class AqiRetrofit
