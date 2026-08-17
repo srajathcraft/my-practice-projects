@@ -1,6 +1,5 @@
 package com.example.mvldevassignment.presentation.location
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -130,7 +129,7 @@ fun LocationDetailsScreen(
                     text = "nickname",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1D1B20)
+                    color = Color(0xFF777777)
                 )
             },
             singleLine = true,
@@ -141,15 +140,18 @@ fun LocationDetailsScreen(
             textStyle = LocalTextStyle.current.copy(
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF777777)
+                color = Color(0xFF111111)
             ),
             colors = OutlinedTextFieldDefaults.colors(
                 unfocusedBorderColor = Color(0xFF9A9A9A),
-                focusedBorderColor = Color(0xFF777777),
-                unfocusedTextColor = Color(0xFF1D1B20),
-                focusedTextColor = Color(0xFF1D1B20),
-                unfocusedLabelColor = Color(0xFF6B6B6B),
-                focusedLabelColor = Color(0xFF6B6B6B)
+                focusedBorderColor = Color(0xFF9A9A9A),
+                unfocusedTextColor = Color(0xFF111111),
+                focusedTextColor = Color(0xFF111111),
+                // Label
+                unfocusedLabelColor = Color(0xFF555555),
+                focusedLabelColor = Color(
+                    0xFF555555
+                )
             )
         )
 

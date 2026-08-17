@@ -43,9 +43,9 @@ import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.rememberCameraPositionState
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.example.mvldevassignment.domain.model.Location
 import com.example.mvldevassignment.navigation.LocationSlot
-import com.google.maps.android.compose.CameraMoveStartedReason
 
 @Composable
 fun LocationScreen(
@@ -256,9 +256,9 @@ fun LocationScreen(
                     .fillMaxWidth()
                     .padding(
                         start = 8.dp,
-                        end = 8.dp,
+                        end = 16.dp,
                         top = 8.dp,
-                        bottom = 8.dp
+                        bottom = 16.dp
                     ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -305,7 +305,7 @@ fun LocationScreen(
                     },
                     modifier = Modifier
                         .size(
-                            width = 80.dp,
+                            width = 88.dp,
                             height = 104.dp
                         ),
                     shape = RoundedCornerShape(4.dp),
@@ -343,7 +343,7 @@ private fun LocationLabel(
                 shape = RoundedCornerShape(4.dp)
             )
             .padding(
-                horizontal = 16.dp
+                horizontal = 12.dp
             )
             .then(
                 if (isClickable) {
@@ -356,7 +356,8 @@ private fun LocationLabel(
     ) {
         Text(
             text = locationName ?: label,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp
         )
     }
 }

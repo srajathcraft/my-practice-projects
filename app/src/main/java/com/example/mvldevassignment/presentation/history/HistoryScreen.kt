@@ -127,7 +127,7 @@ fun HistoryScreen(
 
         HorizontalDivider(
             thickness = 3.dp,
-            color = Color(0xFF9A9A9A)
+            color = Color(0xFFE0E0E0)
         )
 
         Spacer(

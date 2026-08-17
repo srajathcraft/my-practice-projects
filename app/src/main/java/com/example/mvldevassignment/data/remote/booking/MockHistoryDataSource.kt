@@ -5,16 +5,16 @@ import javax.inject.Inject
 class MockHistoryDataSource @Inject constructor() {
 
     private val locationNames = listOf(
-        "Seoul Station",
-        "Gangnam",
-        "Hongdae",
-        "Myeongdong",
-        "Itaewon",
-        "Jamsil",
-        "Yeouido",
-        "Insadong",
-        "Dongdaemun",
-        "Gwanghwamun"
+        "Bangalore West Andrahalli",
+        "Bangalore North Yelahanka",
+        "Bangalore Centre Majestic",
+        "Bangalore East Whitefield",
+        "Bangalore Rural Nelamangala",
+        "Bangalore South JP Nagar",
+        "Bangalore South Electronic City",
+        "Bangalore North Hebbal",
+        "Bangalore West T.Dasarahalli",
+        "Bangalore South Shivajinagar"
     )
 
     fun getHistory(

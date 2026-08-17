@@ -20,7 +20,7 @@ class MockBookingDataSource @Inject constructor() {
                 name = request.b.name,
                 nickname = request.b.nickname
             ),
-            price = 1000.0
+            price = (50..750).random().toDouble()
         )
     }
 }
